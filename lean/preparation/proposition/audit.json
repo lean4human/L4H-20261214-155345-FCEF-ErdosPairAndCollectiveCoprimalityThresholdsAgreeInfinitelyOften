@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时两候选集都空，sInf 的默认值会让等式成立，正性条件将其排除。n=1 时 H=3、h=2，在指数域内但不满足等式。",
+      "clause": "en.statement",
+      "conclusion": "命题的真方向要求无穷多个 H(n)=h(n) 的正指数。否定方向等价于存在自然数上界，此后每个正指数的阈值均不相等。",
+      "definitions": "H 与 h 分别由两个局部 let 绑定。等式比较两个实际取得的最小自然数，等式右侧没有附加指定阈值。",
+      "dependencies": "目标仅导入 Mathlib，外部文献用于核对原意。Set.Infinite、Nat.Coprime、Finset.Icc、Finset.gcd 和自然数 sInf 均由该导入提供。",
+      "hypotheses": "集合谓词中的 0 < n 精确限定正整数域。两种阈值在各个正指数均有候选，无额外数论假设。",
+      "nonvacuity": "n=11 时整体前缀到 4 的 gcd 为 23，且 2 与 5 的移位幂互素，因此 H=h=5。这给出一个正例，有限正例的集合仍可能有界。",
+      "quantifiers": "Set.Infinite 断言满足条件的正整数形成无限集。对自然数，这等价于每个上界之后仍有满足条件的指数。",
+      "scope_and_credit": "Paul Erdős 在印本第 200 页第 4 段单独提出此无穷性。阈值三在同段构成充分情形，阈值五的算例说明满足原问的指数范围更广。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时最小可行的上端为 3，见证为 2。n=0 时两项都为零，任何互素对都不存在，外层排除这个指数。",
+      "clause": "en.H",
+      "conclusion": "候选谓词及 sInf 逐项对应印本第 200 页所说的一个互素对和最小上端。所得 H 可与整列阈值 h 比较。",
+      "definitions": "Nat.Coprime 只检验所选两个移位幂的 gcd 是否为 1。正指数与底数下限保证自然数减一与原文整数减一一致。",
+      "dependencies": "固定 Formal Conjectures 的 Erdos820.H 定义与冻结 let 的集合相同。H_spec 给出正指数见证和 Nat.sInf_mem 的取到性。",
+      "hypotheses": "k 至少为 2 并严格小于 ℓ，所以 ℓ 至少为 3。指数的正性由外层 Set.Infinite 中的谓词施加。",
+      "nonvacuity": "n≥2 时取 k=2、ℓ=2^n−1。此时 ℓ≥3，且 ℓ^n−1≡−1 mod ℓ，故 gcd(ℓ,ℓ^n−1)=1。",
+      "quantifiers": "对每个正指数 n，候选上端 ℓ 要有一个自然数见证 k，满足 2 ≤ k < ℓ。sInf 取全部这类 ℓ 的最小值。",
+      "scope_and_credit": "成对阈值由 Erdős 在印本第 200 页第 4 段引入。E820 的阈值三问题与第 200 页后续增长条款各自有不同范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1、m=2 时单项为 1，所以冻结 h(1)=2，固定 E770 取 3。对于 n≥2，单项 2^n−1>1，两种下限给出相同有限最小值。",
+      "clause": "en.h",
+      "conclusion": "所得 h 逐项对应印本第 199 页末段的整体最小阈值。任一成对候选 ℓ 同时给出整体候选，故 h(n)≤H(n)。",
+      "definitions": "Finset.Icc 2 m 枚举包含两个端点的底数。Finset.gcd 将 k↦k^n−1 应用于每个底数后求整列最大公约数。",
+      "dependencies": "固定 Erdos770.h 在扩展自然数上对值的像求 gcd。重复值不改变 gcd，已有有限候选使扩展顶元素不影响下确界。",
+      "hypotheses": "m≥2 保证前缀至少含一个底数。外层条件 0<n 保证每个移位幂为正，与印本所用的整数运算一致。",
+      "nonvacuity": "任一正指数的成对见证都给整体见证，因整列 gcd 整除该对的 gcd。自然数非空候选集的 sInf 取到，且原刊第 199 页另给 m=n+1 可用。",
+      "quantifiers": "对每个正指数 n，候选 m≥2 要使所有从 2 到 m 的移位幂的整体 gcd 等于 1，然后取最小 m。",
+      "scope_and_credit": "整体阈值来自 Erdős 印本第 199 页末段。与 E770 在正整数域上的单点约定差异对无穷性无影响。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时两候选集都空，sInf 的默认值会让等式成立，正性条件将其排除。n=1 时 H=3、h=2，在指数域内但不满足等式。",
+      "clause": "zh.statement",
+      "conclusion": "命题的真方向要求无穷多个 H(n)=h(n) 的正指数。否定方向等价于存在自然数上界，此后每个正指数的阈值均不相等。",
+      "definitions": "H 与 h 分别由两个局部 let 绑定。等式比较两个实际取得的最小自然数，等式右侧没有附加指定阈值。",
+      "dependencies": "目标仅导入 Mathlib，外部文献用于核对原意。Set.Infinite、Nat.Coprime、Finset.Icc、Finset.gcd 和自然数 sInf 均由该导入提供。",
+      "hypotheses": "集合谓词中的 0 < n 精确限定正整数域。两种阈值在各个正指数均有候选，无额外数论假设。",
+      "nonvacuity": "n=11 时整体前缀到 4 的 gcd 为 23，且 2 与 5 的移位幂互素，因此 H=h=5。这给出一个正例，有限正例的集合仍可能有界。",
+      "quantifiers": "Set.Infinite 断言满足条件的正整数形成无限集。对自然数，这等价于每个上界之后仍有满足条件的指数。",
+      "scope_and_credit": "Paul Erdős 在印本第 200 页第 4 段单独提出此无穷性。阈值三在同段构成充分情形，阈值五的算例说明满足原问的指数范围更广。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时最小可行的上端为 3，见证为 2。n=0 时两项都为零，任何互素对都不存在，外层排除这个指数。",
+      "clause": "zh.H",
+      "conclusion": "候选谓词及 sInf 逐项对应印本第 200 页所说的一个互素对和最小上端。所得 H 可与整列阈值 h 比较。",
+      "definitions": "Nat.Coprime 只检验所选两个移位幂的 gcd 是否为 1。正指数与底数下限保证自然数减一与原文整数减一一致。",
+      "dependencies": "固定 Formal Conjectures 的 Erdos820.H 定义与冻结 let 的集合相同。H_spec 给出正指数见证和 Nat.sInf_mem 的取到性。",
+      "hypotheses": "k 至少为 2 并严格小于 ℓ，所以 ℓ 至少为 3。指数的正性由外层 Set.Infinite 中的谓词施加。",
+      "nonvacuity": "n≥2 时取 k=2、ℓ=2^n−1。此时 ℓ≥3，且 ℓ^n−1≡−1 mod ℓ，故 gcd(ℓ,ℓ^n−1)=1。",
+      "quantifiers": "对每个正指数 n，候选上端 ℓ 要有一个自然数见证 k，满足 2 ≤ k < ℓ。sInf 取全部这类 ℓ 的最小值。",
+      "scope_and_credit": "成对阈值由 Erdős 在印本第 200 页第 4 段引入。E820 的阈值三问题与第 200 页后续增长条款各自有不同范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1、m=2 时单项为 1，所以冻结 h(1)=2，固定 E770 取 3。对于 n≥2，单项 2^n−1>1，两种下限给出相同有限最小值。",
+      "clause": "zh.h",
+      "conclusion": "所得 h 逐项对应印本第 199 页末段的整体最小阈值。任一成对候选 ℓ 同时给出整体候选，故 h(n)≤H(n)。",
+      "definitions": "Finset.Icc 2 m 枚举包含两个端点的底数。Finset.gcd 将 k↦k^n−1 应用于每个底数后求整列最大公约数。",
+      "dependencies": "固定 Erdos770.h 在扩展自然数上对值的像求 gcd。重复值不改变 gcd，已有有限候选使扩展顶元素不影响下确界。",
+      "hypotheses": "m≥2 保证前缀至少含一个底数。外层条件 0<n 保证每个移位幂为正，与印本所用的整数运算一致。",
+      "nonvacuity": "任一正指数的成对见证都给整体见证，因整列 gcd 整除该对的 gcd。自然数非空候选集的 sInf 取到，且原刊第 199 页另给 m=n+1 可用。",
+      "quantifiers": "对每个正指数 n，候选 m≥2 要使所有从 2 到 m 的移位幂的整体 gcd 等于 1，然后取最小 m。",
+      "scope_and_credit": "整体阈值来自 Erdős 印本第 199 页末段。与 E770 在正整数域上的单点约定差异对无穷性无影响。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66f60a15c6d81c463acb5352cdea9194eb96c52156c8d9a30c1a7902e0f0896d",
+  "repository": "lean4human/L4H-20261214-155345-FCEF-ErdosPairAndCollectiveCoprimalityThresholdsAgreeInfinitelyOften",
+  "reviewer_operation": "site-review-ltEjMsjrSj_1SBHrvzJCOr-xRwROh4gDeNgoL1kydas",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 II 节第 199 页末段定义整体阈值，第 200 页第 4 段定义成对阈值并单独问二者是否无穷次相等。冻结命题保留正指数、两种最小值和无穷性，证明或否证都能回答该子问。原刊第 200 页的增长估计涵盖不同结论。",
+  "source_digest": "8c14e0911c625bb9a81a43ab03395cd4ca2dd48ba7c826edd152dc4b84dccd07",
+  "target_id": "proposition"
+}
