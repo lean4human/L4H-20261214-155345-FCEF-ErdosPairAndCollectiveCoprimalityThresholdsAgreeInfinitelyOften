@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-155345-FCEF-ErdosPairAndCollectiveCoprimalityThresholdsAgreeInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0359e78dc0717df27e6e0ddfac396e3ddcb01bdb138287bad7871d9fa2e25fba",
+      "source": {
+        "revision": "63c67e1dc60b3ba32b6e7b175591e8bf85a53248",
+        "path": "README.md",
+        "sha256": "74e4886f7f888817d933ec5745accc7a989622b4723556eb8e7d8bc795aba6c7",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed p. 199, last paragraph, and p. 200, paragraph 4, clause beginning “but I can not prove”.",
+        "prior_credit": "Paul Erdős posed the comparison of the two thresholds. Coprimality for the shifted powers of two and three gives equality for each such exponent greater than one."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do the pair coprimality threshold $H(n)$ and the collective coprimality threshold $h(n)$ agree for infinitely many positive integers $n$?",
+          "title": "Erdős’s question on infinitely many equal pair and collective coprimality thresholds",
+          "value": "The target captures equality at any threshold. At exponent eleven both thresholds are five, which gives an explicit agreement beyond threshold three."
+        },
+        "zh": {
+          "statement": "是否有无穷多个正整数 $n$ 使成对互素阈值 $H(n)$ 与整体互素阈值 $h(n)$ 相等？",
+          "title": "埃尔德什关于成对与整体互素阈值无穷次相等的问题",
+          "value": "该目标允许两个阈值在任意取值处相等。指数为十一时二者均为五，给出阈值三之外的相等例子。"
+        }
+      }
+    }
+  }
 }
