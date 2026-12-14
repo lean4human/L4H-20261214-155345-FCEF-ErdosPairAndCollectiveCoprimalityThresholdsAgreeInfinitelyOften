@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0359e78dc0717df27e6e0ddfac396e3ddcb01bdb138287bad7871d9fa2e25fba",
-      "source": {
-        "revision": "abe22df53066947ff68626fe7fde77ab10f38180",
-        "path": "README.md",
-        "sha256": "8c14e0911c625bb9a81a43ab03395cd4ca2dd48ba7c826edd152dc4b84dccd07",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section II, printed p. 199, last paragraph, and p. 200, paragraph 4, clause beginning “but I can not prove”.",
-        "prior_credit": "Paul Erdős posed the comparison of the two thresholds. Coprimality for the shifted powers of two and three gives equality for each such exponent greater than one."
-      },
       "reading": {
         "en": {
           "statement": "Do the pair coprimality threshold $H(n)$ and the collective coprimality threshold $h(n)$ agree for infinitely many positive integers $n$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于成对与整体互素阈值无穷次相等的问题",
           "value": "该目标允许两个阈值在任意取值处相等。指数为十一时二者均为五，给出阈值三之外的相等例子。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 的空集下确界由正性排除。n=1 时 H=3、h=2，E770 的 h=3 差异在正指数域仅此一处。",
+        "correspondence": {
+          "conclusion": "Set.Infinite 对所有满足等式的正指数取无穷性，允许任意共同阈值。否定精确对应相等指数只有有限多个。",
+          "correspondence": "中英题面及假设的原串与同版管理回读一致。两个 let 和外层集合谓词分别对应成对定义、整体定义与无穷性。",
+          "definitions": "H 取满足某对移位幂互素的最小上端 ℓ，h 取整段移位幂最大公约数为一的最小上端 m。两个自然数 sInf 都是最小值。",
+          "hypotheses": "外层 n 是正整数。H 的底数满足 2≤k<ℓ，h 的前缀为闭区间 [2,m] 且 m≥2。",
+          "reviewer": "site-review-ltEjMsjrSj_1SBHrvzJCOr-xRwROh4gDeNgoL1kydas",
+          "scope": "本题对应第 200 页第 4 段的无指定阈值相等问题。阈值三、K 的固定底数二和随后的指数增长式各有自己的适用范围。",
+          "source_statement": "第 200 页第 4 段明确写出 “but I can not prove that H(n)=h(n) holds for infinitely many n.”，第 199 页末段定义 h。"
+        },
+        "dependencies": "冻结文本只导入 Mathlib。E820 与 E770 是有固定提交的出处对照，引用它们无需在目标中增加假设或导入。",
+        "domains": "指数取 ℕ 并约束 0<n。底数和阈值均从 2 起，故相应自然数减法等于原文的整数减法。",
+        "evidence": {
+          "audit_sha256": "5900c46af4cbcaf45441e8a2b793f54072d9592caf276631a49bd591f0e1ee0c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66f60a15c6d81c463acb5352cdea9194eb96c52156c8d9a30c1a7902e0f0896d"
+        },
+        "nonvacuity": "n=1 用底数对 (2,3)，n≥2 用 (2,2^n−1)。整体 gcd 整除这对的 gcd，故两种候选集均非空。",
+        "preparer": "site-publication-abe22df53066947ff68626fe7fde77ab10f38180",
+        "reviewer": "site-review-ltEjMsjrSj_1SBHrvzJCOr-xRwROh4gDeNgoL1kydas",
+        "source_sha256": "8c14e0911c625bb9a81a43ab03395cd4ca2dd48ba7c826edd152dc4b84dccd07",
+        "target_digest": "0359e78dc0717df27e6e0ddfac396e3ddcb01bdb138287bad7871d9fa2e25fba"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed p. 199, last paragraph, and p. 200, paragraph 4, clause beginning “but I can not prove”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the comparison of the two thresholds. Coprimality for the shifted powers of two and three gives equality for each such exponent greater than one.",
+        "revision": "abe22df53066947ff68626fe7fde77ab10f38180",
+        "sha256": "8c14e0911c625bb9a81a43ab03395cd4ca2dd48ba7c826edd152dc4b84dccd07"
+      },
+      "state": "ready",
+      "target_digest": "0359e78dc0717df27e6e0ddfac396e3ddcb01bdb138287bad7871d9fa2e25fba"
     }
   }
 }

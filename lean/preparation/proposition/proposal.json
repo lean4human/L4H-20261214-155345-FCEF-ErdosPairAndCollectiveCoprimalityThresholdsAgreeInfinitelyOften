@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do the pair coprimality threshold $H(n)$ and the collective coprimality threshold $h(n)$ agree for infinitely many positive integers $n$?",
+      "id": "en.statement",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ H n = h n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $H(n)$ be the least integer $\\ell$ for which there is an integer $k$ with $2\\le k<\\ell$ and $\\gcd(k^n-1,\\ell^n-1)=1$.",
+      "id": "en.H",
+      "lean_fragment": "let H := fun n : ℕ =>\n  sInf {l : ℕ | ∃ k : ℕ, 2 ≤ k ∧ k < l ∧ Nat.Coprime (k ^ n - 1) (l ^ n - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h(n)$ be the least integer $m\\ge 2$ for which the greatest common divisor of the entire list $2^n-1,3^n-1,\\ldots,m^n-1$ equals one.",
+      "id": "en.h",
+      "lean_fragment": "let h := fun n : ℕ =>\n  sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun k => k ^ n - 1) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否有无穷多个正整数 $n$ 使成对互素阈值 $H(n)$ 与整体互素阈值 $h(n)$ 相等？",
+      "id": "zh.statement",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ H n = h n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对正整数 $n$，令 $H(n)$ 为使某个整数 $k$ 满足 $2\\le k<\\ell$ 且 $\\gcd(k^n-1,\\ell^n-1)=1$ 的最小整数 $\\ell$。",
+      "id": "zh.H",
+      "lean_fragment": "let H := fun n : ℕ =>\n  sInf {l : ℕ | ∃ k : ℕ, 2 ≤ k ∧ k < l ∧ Nat.Coprime (k ^ n - 1) (l ^ n - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $h(n)$ 为使整列 $2^n-1,3^n-1,\\ldots,m^n-1$ 的最大公约数为一的最小整数 $m\\ge 2$。",
+      "id": "zh.h",
+      "lean_fragment": "let h := fun n : ℕ =>\n  sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun k => k ^ n - 1) = 1}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-abe22df53066947ff68626fe7fde77ab10f38180",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks whether the two least thresholds agree for infinitely many positive exponents. A proof establishes infinitude. A disproof establishes that the set of agreeing exponents is finite.",
+      "credit": "Paul Erdős posed the infinitude question in Section II of Remarks on some problems in number theory (1974), printed page 200, paragraph 4. The definition of the collective threshold is in the last paragraph on page 199.",
+      "motivation": "Compare the first prefix with a coprime pair and the first prefix whose entire gcd is one. The two thresholds can agree above three, as at exponent eleven.",
+      "statement": "Do the pair coprimality threshold $H(n)$ and the collective coprimality threshold $h(n)$ agree for infinitely many positive integers $n$?",
+      "title": "Erdős’s question on infinitely many equal pair and collective coprimality thresholds"
+    },
+    "zh": {
+      "contribution": "冻结命题表达两个最小阈值在无穷多个正指数处相等的真假问题。证明给出无穷性，否证给出相等指数集的有限性。",
+      "credit": "Paul Erdős 在 1974 年《关于数论若干问题的札记》第 II 节印本第 200 页第 4 段提出无穷性问题，整体阈值见第 199 页末段。",
+      "motivation": "比较首个含互素对的前缀与首个整体最大公约数为一的前缀。指数十一说明二者可以在大于三的阈值处相等。",
+      "statement": "是否有无穷多个正整数 $n$ 使成对互素阈值 $H(n)$ 与整体互素阈值 $h(n)$ 相等？",
+      "title": "埃尔德什关于成对与整体互素阈值无穷次相等的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-155345-FCEF-ErdosPairAndCollectiveCoprimalityThresholdsAgreeInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "n=0 的空集下确界由正性排除。n=1 时 H=3、h=2，E770 的 h=3 差异在正指数域仅此一处。",
+    "correspondence": {
+      "conclusion": "Set.Infinite 对所有满足等式的正指数取无穷性，允许任意共同阈值。否定精确对应相等指数只有有限多个。",
+      "correspondence": "中英题面及假设的原串与同版管理回读一致。两个 let 和外层集合谓词分别对应成对定义、整体定义与无穷性。",
+      "definitions": "H 取满足某对移位幂互素的最小上端 ℓ，h 取整段移位幂最大公约数为一的最小上端 m。两个自然数 sInf 都是最小值。",
+      "hypotheses": "外层 n 是正整数。H 的底数满足 2≤k<ℓ，h 的前缀为闭区间 [2,m] 且 m≥2。",
+      "reviewer": "site-review-ltEjMsjrSj_1SBHrvzJCOr-xRwROh4gDeNgoL1kydas",
+      "scope": "本题对应第 200 页第 4 段的无指定阈值相等问题。阈值三、K 的固定底数二和随后的指数增长式各有自己的适用范围。",
+      "source_statement": "第 200 页第 4 段明确写出 “but I can not prove that H(n)=h(n) holds for infinitely many n.”，第 199 页末段定义 h。"
+    },
+    "dependencies": "冻结文本只导入 Mathlib。E820 与 E770 是有固定提交的出处对照，引用它们无需在目标中增加假设或导入。",
+    "domains": "指数取 ℕ 并约束 0<n。底数和阈值均从 2 起，故相应自然数减法等于原文的整数减法。",
+    "nonvacuity": "n=1 用底数对 (2,3)，n≥2 用 (2,2^n−1)。整体 gcd 整除这对的 gcd，故两种候选集均非空。",
+    "preparer": "site-publication-abe22df53066947ff68626fe7fde77ab10f38180",
+    "reviewer": "site-review-ltEjMsjrSj_1SBHrvzJCOr-xRwROh4gDeNgoL1kydas",
+    "source_sha256": "8c14e0911c625bb9a81a43ab03395cd4ca2dd48ba7c826edd152dc4b84dccd07",
+    "target_digest": "0359e78dc0717df27e6e0ddfac396e3ddcb01bdb138287bad7871d9fa2e25fba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section II, printed p. 199, last paragraph, and p. 200, paragraph 4, clause beginning “but I can not prove”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the comparison of the two thresholds. Coprimality for the shifted powers of two and three gives equality for each such exponent greater than one.",
+    "revision": "abe22df53066947ff68626fe7fde77ab10f38180",
+    "sha256": "8c14e0911c625bb9a81a43ab03395cd4ca2dd48ba7c826edd152dc4b84dccd07"
+  },
+  "source_digest": "8c14e0911c625bb9a81a43ab03395cd4ca2dd48ba7c826edd152dc4b84dccd07",
+  "sources": {
+    "README.md": {
+      "sha256": "8c14e0911c625bb9a81a43ab03395cd4ca2dd48ba7c826edd152dc4b84dccd07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet H := fun n : ℕ =>\n  sInf {l : ℕ | ∃ k : ℕ, 2 ≤ k ∧ k < l ∧ Nat.Coprime (k ^ n - 1) (l ^ n - 1)}\nlet h := fun n : ℕ =>\n  sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun k => k ^ n - 1) = 1}\nSet.Infinite {n : ℕ | 0 < n ∧ H n = h n}\n)\n",
+    "state": "preparing",
+    "target_digest": "0359e78dc0717df27e6e0ddfac396e3ddcb01bdb138287bad7871d9fa2e25fba"
+  },
+  "target_id": "proposition"
+}
